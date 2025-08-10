@@ -1,0 +1,99 @@
+
+.topnav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    width: 100%;
+    background-color: rgb(0, 0, 0);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px 20px;
+    box-shadow: 0 4px 6px #00000033;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+.topnav a {
+    color: #f2f2f2;
+    text-decoration: none;
+    padding: 12px 16px;
+    transition: 0.3s ease;
+}
+
+.nav-links {
+    display: flex;
+    gap: 15px;
+    /* 👈 spacing between links */
+}
+
+
+
+#rcorners1 {
+    border-radius: 25px;
+    background: #73AD21;
+    padding: 20px;
+    width: 200px;
+    height: 150px;
+}
+
+#rcorners2 {
+    border-radius: 25px;
+    border: 2px solid #73AD21;
+    padding: 20px;
+    width: 200px;
+    height: 150px;
+}
+
+#rcorners3 {
+    border-radius: 25px;
+    background: url(paper.gif);
+    background-position: left top;
+    background-repeat: repeat;
+    padding: 20px;
+    width: 200px;
+    height: 150px;
+}
+
+.textailgn {
+    position: right;
+
+
+}
+
+.fonttypenav {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+
+    background-color: #8B9D83;
+}
+
+.bodytexttype1 {
+    font-family: font1;
+    font-size: 150px;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgba(0, 0, 4);
+    color: #1F2926;
+    position: absolute;
+    top: 200px;
+    left: 180px;
+
+}
+
+.bodytexttype2 {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 35px;
+    position: relative;
+    top: 420px;
+    left: 200px;
+
+
+}
+
+.boxshadow {
+    box-shadow: 5px 5px 5px black;
+}
+
