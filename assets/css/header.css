@@ -1,278 +1,165 @@
-
-.topnav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 999;
-    width: 100%;
-    background-color: rgb(0, 0, 0);
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 10px 20px;
-    box-shadow: 0 4px 6px #00000033;
-    font-family: Arial, Helvetica, sans-serif;
-
+/* ================= Glass Navigation Bar ================= */
+.glass-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 20px;
+  background: rgba(0, 0, 0, 0.10);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  color: #FDF6EA;
+  font-family: Arial, sans-serif;
 }
 
-.topnav a {
-    color: #f2f2f2;
-    text-decoration: none;
-    padding: 12px 16px;
-    transition: 0.3s ease;
+/* ================= Left Container (Logo + Links) ================= */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 60px; /* spacing between logo and links */
 }
 
+
+/* Logo */
+.glass-nav .logo {
+  font-family: 'Headerlogofont', Arial, sans-serif;
+  font-weight: bold;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 1px;
+}
+
+/* Logo Font */
+@font-face {
+  font-family: 'Headerlogofont';
+  src: url('../fonts/header_font_Montserrat.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+  
+}
+/* Logo image */
+.nav-logo {
+  width: 40px;
+  height: auto;
+}
+
+/* Navigation links */
 .nav-links {
-    display: flex;
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 7px 0;
+  position: relative;
+}
+
+/* Links style */
+.nav-links li a {
+  text-decoration: none;
+  color: #FDF6EA;
+  font-size: 1rem;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #f0f0f0;
+}
+
+/* ================= Right Container (Search) ================= */
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-right: 40px;
+}
+
+/* Search Box */
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 5px; /* space between input and icon */
+  width: 100px; /* collapsed width */
+  height: 30px;
+  border-radius: 20px;
+  border: 2px solid white;
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: width 0.4s ease, background 0.3s ease;
+  padding: 0 10px;
+}
+
+/* Search input */
+.nav-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: white;
+  font-size: 1rem;
+  width: 0;
+  opacity: 0;
+  transition: width 0.4s ease, opacity 0.4s ease;
+}
+
+/* Search icon image */
+.nav-search .search-icon {
+  width: 20px;
+  height: 20px;
+  pointer-events: none; /* allows clicking input */
+  object-fit: contain;
+  transition: margin 0.4s ease;
+}
+
+/* Expand search box on hover/focus */
+.nav-search:hover,
+.nav-search:focus-within {
+  width: 200px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Show input when expanded */
+.nav-search:hover input,
+.nav-search:focus-within input {
+  width: 100%;
+  opacity: 1;
+}
+
+/* Move icon slightly when expanded (optional) */
+.nav-search:hover .search-icon,
+.nav-search:focus-within .search-icon {
+  margin-left: 0;
+}
+
+/* ================= Responsive adjustments ================= */
+@media (max-width: 768px) {
+  .nav-left {
+    gap: 30px;
+  }
+
+  .nav-links {
     gap: 15px;
-    /* 👈 spacing between links */
+  }
+
+  .nav-search:hover,
+  .nav-search:focus-within {
+    width: 150px;
+  }
 }
-
-
-
-#rcorners1 {
-    border-radius: 25px;
-    background: #73AD21;
-    padding: 20px;
-    width: 200px;
-    height: 150px;
-}
-
-#rcorners2 {
-    border-radius: 25px;
-    border: 2px solid #73AD21;
-    padding: 20px;
-    width: 200px;
-    height: 150px;
-}
-
-#rcorners3 {
-    border-radius: 25px;
-    background: url(paper.gif);
-    background-position: left top;
-    background-repeat: repeat;
-    padding: 20px;
-    width: 200px;
-    height: 150px;
-}
-
-.textailgn {
-    position: right;
-
-
-}
-
-.fonttypenav {
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-body {
-
-    background-color: #8B9D83;
-}
-
-.bodytexttype1 {
-    font-family: font1;
-    font-size: 150px;
-    font-weight: bold;
-    text-shadow: 1px 1px 1px rgba(0, 0, 4);
-    color: #1F2926;
+.nav-links::after {
+    content: "";
     position: absolute;
-    top: 200px;
-    left: 180px;
-
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    border-radius: 2px;
+    width: 0;
+    background-color: white;
+    transition: width 0.3s ease;
+    transform-origin: left; /* <-- controls which side grows/shrinks */
 }
-
-.bodytexttype2 {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-size: 35px;
-    position: relative;
-    top: 420px;
-    left: 200px;
-
-
-}
-
-.boxshadow {
-    box-shadow: 5px 5px 5px black;
-}
-button:hover {
-    color: #fff;
-    background-color: #1A1A1A;
-    box-shadow: rgba(0, 0, 0, 0.5) 0 10px 20px;
-    transform: translateY(-3px);
-}
-
-/*button pressing effect*/
-button:active {
-    box-shadow: none;
-    transform: translateY(0);
-}
-
-.searchInput {
-    border: none;
-    background: none;
-    outline: none;
-    color: white;
-    font-size: 15px;
-    padding: 24px 46px 24px 26px;
-}
-
-/* From Uiverse.io by cssbuttons-io */
-.button {
-    padding: 1.3em 3em;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    font-weight: 500;
-    color: #000;
-    background-color: #000000;
-    border: none;
-    border-radius: 45px;
-    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease 0s;
-    cursor: pointer;
-    outline: none;
-}
-
-.button:hover {
-    background-color: #23c483;
-    box-shadow: 0px 15px 20px rgba(46, 229, 157, 0.4);
-    color: #fff;
-    transform: translateY(-7px);
-}
-
-.button:active {
-    transform: translateY(-1px);
-}
-
-.searchButton {
-    color: white;
-    position: absolute;
-    right: 8px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--gradient-2, linear-gradient(90deg, #2AF598 0%, #009EFD 100%));
-    border: 0;
-}
-
-.searchBox {
-    display: flex;
-    width: 400px;
-    /* default size before click */
-    max-width: 800px;
-    align-items: center;
-    background: #2f3640;
-    border-radius: 500px;
-    padding: 5px;
-    position: relative;
-    transition: width 0.4s ease;
-    /* smooth expansion */
-}
-
-.searchInput {
-    flex: 1;
-    border: none;
-    background: none;
-    outline: none;
-    color: white;
-    font-size: 16px;
-    padding: 14px 20px;
-    font-family: 'Poppins', sans-serif;
-    transition: all 0.4s ease;
-}
-
-.searchInput::placeholder {
-    color: #bbb;
-    font-style: italic;
-}
-
-.searchButton {
-    color: white;
-    position: absolute;
-    right: 8px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, #2AF598 0%, #009EFD 100%);
-    border: 0;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-.searchButton:hover {
-    transform: scale(1.1);
-}
-
-
-.searchBox {
-    display: flex;
-    width: 400px;
-    /* default size before click */
-    max-width: 800px;
-    align-items: center;
-    background: #2f3640;
-    border-radius: 500px;
-    padding: 5px;
-    position: relative;
-    transition: width 0.4s ease;
-   
-}
-
-.searchInput {
-    flex: 1;
-    border: none;
-    background: none;
-    outline: none;
-    color: white;
-    font-size: 16px;
-    padding: 14px 20px;
-    font-family: 'Poppins', sans-serif;
-
-    transition: all 0.4s ease;
-}
-
-.searchInput::placeholder {
-    color: #bbb;
-    font-style: italic;
-}
-
-
-.searchButton {
-    color: white;
-    position: absolute;
-    right: 8px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, #2AF598 0%, #009EFD 100%);
-    border: 0;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-
-}
-
-.searchButton:hover {
-    transform: scale(1.1);
-}
-
-
-@keyframes highlight {
-    0% {
-        background-color: transparent;
-
-    }
-
-    50% {
-        background-color: rgb(255, 255, 255);
-        color: black;
-        opacity: 70%;
-    }
-
-    100% {
-        background-color: rgb(255, 255, 255);
-        color: rgb(0, 0, 0);
-    }
-}
-
