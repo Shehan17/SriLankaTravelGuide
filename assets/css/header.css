@@ -20,7 +20,8 @@
 .nav-left {
   display: flex;
   align-items: center;
-  gap: 60px; /* spacing between logo and links */
+  gap: 60px;
+  /* spacing between logo and links */
 }
 
 
@@ -41,8 +42,9 @@
   src: url('../fonts/header_font_Montserrat.ttf') format('truetype');
   font-weight: bold;
   font-style: normal;
-  
+
 }
+
 /* Logo image */
 .nav-logo {
   width: 40px;
@@ -83,8 +85,10 @@
 .nav-search {
   display: flex;
   align-items: center;
-  gap: 5px; /* space between input and icon */
-  width: 100px; /* collapsed width */
+  gap: 5px;
+  /* space between input and icon */
+  width: 100px;
+  /* collapsed width */
   height: 30px;
   border-radius: 20px;
   border: 2px solid white;
@@ -111,7 +115,8 @@
 .nav-search .search-icon {
   width: 20px;
   height: 20px;
-  pointer-events: none; /* allows clicking input */
+  pointer-events: none;
+  /* allows clicking input */
   object-fit: contain;
   transition: margin 0.4s ease;
 }
@@ -151,15 +156,17 @@
     width: 150px;
   }
 }
+
 .nav-links::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    height: 4px;
-    border-radius: 2px;
-    width: 0;
-    background-color: white;
-    transition: width 0.3s ease;
-    transform-origin: left; /* <-- controls which side grows/shrinks */
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  border-radius: 2px;
+  width: 0;
+  background-color: white;
+  transition: width 0.3s ease;
+  transform-origin: left;
+  /* <-- controls which side grows/shrinks */
 }
