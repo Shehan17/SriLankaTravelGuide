@@ -9,10 +9,10 @@
 </head>
 
 <body>
-    <div class=" topnav fonttypenav textailgn boxshadow">
+    <div class=" topnav fonttypenav textailgn">
         <div class="searchBox">
             <form method="GET" action="phpfile/main.php" style="display: flex; align-items: center; gap: 30px;">
-                <input class="searchInput" type="text" name="Place_dis" placeholder="Search the Place You Like"
+                <input class="searchInput" type="text" name="district" placeholder="Search the Place You Like"
                     required>
                 <button class="searchButton" type="submit" style="border:none; cursor:pointer;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" viewBox="0 0 29 29" fill="none">
