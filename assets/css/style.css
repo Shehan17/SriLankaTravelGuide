@@ -2,6 +2,7 @@
 
     --main-bg-color: rgb(43, 29, 29);
     --main-text-color: white;
+    --main-primary-color: rgb(66, 54, 19);
 
 }
 
@@ -11,7 +12,7 @@ body {
     background-color: var(--main-bg-color);
     color: var(--main-text-color);
     margin: 0;
-    margin-top: 80px;
+    padding: 0;
     font-family: Arial, Helvetica, sans-serif;
 
 }
@@ -21,34 +22,32 @@ body {
     height: 100vh;
     width: 100%;
     /* full screen height */
-    background: url("assets/hero_image.png") no-repeat center center/cover;
+    background: url("../hero_image.png") no-repeat center center/cover;
     position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
 }
 
 .hero h1 {
     font-size: 3rem;
-    padding: 20px;
-
 }
 
 
 
-.container {
-
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.title_container {
+.heading_container {
     /* background-color: blue; */
     flex: 1;
+
+
 }
 
 .map_container {
     /* background-color: red; */
+    margin-top: 80px;
     flex: 1;
-    padding-right: 50px;
+    scale: 0.8;
 }
 
 svg {
@@ -57,6 +56,27 @@ svg {
     display: block;
     height: auto;
 
+}
+
+.map_container svg path {
+    fill: gray;
+    /* keep original color */
+    stroke: black;
+    stroke-opacity: 0.3;
+    stroke-width: 1;
+    fill-opacity: 50%;
+    cursor: pointer;
+    transition: transform 0.2s, stroke-opacity 0.2s, fill-opacity 0.15s;
+}
+
+.map_container svg path:hover {
+    transform: translateY(-9px);
+    fill-opacity: 100%;
+    /* moves path 2px down */
+    stroke-opacity: 0.8;
+    fill: var(--main-primary-color);
+
+    /* optional: slightly darker border */
 }
 
 @media (max-width: 768px) {
