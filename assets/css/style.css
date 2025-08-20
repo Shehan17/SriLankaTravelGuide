@@ -1,512 +1,66 @@
-.header {
-  background-color: #ac7272;
-  text-align: center;
-  padding: 20px;
-}
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+:root {
 
-.topnav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 999;
-    width: 100%;
-    background-color: rgb(0, 0, 0);
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding: 10px 20px;
-    box-shadow: 0 4px 6px #00000033;
-    font-family: Arial, Helvetica, sans-serif;
+    --main-bg-color: rgb(43, 29, 29);
+    --main-text-color: white;
 
 }
 
-.topnav a {
-    color: #f2f2f2;
-    text-decoration: none;
-    padding: 12px 16px;
-    transition: 0.3s ease;
-}
-
-.nav-links {
-    display: flex;
-    gap: 15px;
-    /* 👈 spacing between links */
-}
-
-
-
-#rcorners1 {
-    border-radius: 25px;
-    background: #73AD21;
-    padding: 20px;
-    width: 200px;
-    height: 150px;
-}
-
-#rcorners2 {
-    border-radius: 25px;
-    border: 2px solid #73AD21;
-    padding: 20px;
-    width: 200px;
-    height: 150px;
-}
-
-#rcorners3 {
-    border-radius: 25px;
-    background: url(paper.gif);
-    background-position: left top;
-    background-repeat: repeat;
-    padding: 20px;
-    width: 200px;
-    height: 150px;
-}
-
-.textailgn {
-    position: right;
-
-
-}
-
-.fonttypenav {
-    font-family: Arial, Helvetica, sans-serif;
-}
 
 body {
 
-    background-color: #8B9D83;
-}
-
-.bodytexttype1 {
-    font-family: font1;
-    font-size: 150px;
-    font-weight: bold;
-    text-shadow: 1px 1px 1px rgba(0, 0, 4);
-    color: #1F2926;
-    position: absolute;
-    top: 200px;
-    left: 180px;
+    background-color: var(--main-bg-color);
+    color: var(--main-text-color);
+    margin: 0;
+    margin-top: 80px;
+    font-family: Arial, Helvetica, sans-serif;
 
 }
 
-.bodytexttype2 {
-    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-    font-size: 35px;
-    position: relative;
-    top: 420px;
-    left: 200px;
 
-
-}
-
-.boxshadow {
-    box-shadow: 5px 5px 5px black;
-}
-
-.imageposition {
-    position: relative;
-    top: 330px;
-    left: 1800px;
-    scale: 150%;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(-30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.fade-in {
-    animation: fadeIn 2s ease-out;
-}
-
-@keyframes fadein2 {
-    from {
-        opacity: 0;
-        transform: translateY(+30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-
-    }
-
-}
-
-.fadein2 {
-    animation: fadein2 1s ease-out;
-    animation-delay: 2s;
-}
-
-.delayed-text {
-    animation-name: fadein2;
-    animation-delay: 1.5s;
-    animation-fill-mode: both;
-
-}
-
-@keyframes fadein3 {
-    from {
-        opacity: 0;
-        transform: translateY(+30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-
-    }
-
-}
-
-.fadein3 {
-    animation: fadein3 1s ease-out;
-    animation-delay: 0s;
-}
-
-.delayed-text {
-    animation-name: fadein3;
-    animation-delay: 1.5s;
-    animation-fill-mode: both;
-
-}
-
-.littletext {
-    font-weight: bold;
-    font-size: 40px;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: #000000;
-    position: relative;
-    left: 200px;
-}
-
-.highlight {
-    color: wheat;
-    font-weight: bold;
-}
-
-
-
-/*hover effect*/
-button:hover {
-    color: #fff;
-    background-color: #1A1A1A;
-    box-shadow: rgba(0, 0, 0, 0.5) 0 10px 20px;
-    transform: translateY(-3px);
-}
-
-/*button pressing effect*/
-button:active {
-    box-shadow: none;
-    transform: translateY(0);
-}
-
-.searchInput {
-    border: none;
-    background: none;
-    outline: none;
-    color: white;
-    font-size: 15px;
-    padding: 24px 46px 24px 26px;
-}
-
-/* From Uiverse.io by cssbuttons-io */
-.button {
-    padding: 1.3em 3em;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    font-weight: 500;
-    color: #000;
-    background-color: #000000;
-    border: none;
-    border-radius: 45px;
-    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease 0s;
-    cursor: pointer;
-    outline: none;
-}
-
-.button:hover {
-    background-color: #23c483;
-    box-shadow: 0px 15px 20px rgba(46, 229, 157, 0.4);
-    color: #fff;
-    transform: translateY(-7px);
-}
-
-.button:active {
-    transform: translateY(-1px);
-}
-
-.searchButton {
-    color: white;
-    position: absolute;
-    right: 8px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--gradient-2, linear-gradient(90deg, #2AF598 0%, #009EFD 100%));
-    border: 0;
-}
-
-.searchBox {
-    display: flex;
-    width: 400px;
-    /* default size before click */
-    max-width: 800px;
-    align-items: center;
-    background: #2f3640;
-    border-radius: 500px;
-    padding: 5px;
-    position: relative;
-    transition: width 0.4s ease;
-    /* smooth expansion */
-}
-
-.searchInput {
-    flex: 1;
-    border: none;
-    background: none;
-    outline: none;
-    color: white;
-    font-size: 16px;
-    padding: 14px 20px;
-    font-family: 'Poppins', sans-serif;
-    transition: all 0.4s ease;
-}
-
-.searchInput::placeholder {
-    color: #bbb;
-    font-style: italic;
-}
-
-.searchButton {
-    color: white;
-    position: absolute;
-    right: 8px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, #2AF598 0%, #009EFD 100%);
-    border: 0;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-}
-
-.searchButton:hover {
-    transform: scale(1.1);
-}
-
-/* Search Box Container */
-.searchBox {
-    display: flex;
-    width: 400px;
-    /* default size before click */
-    max-width: 800px;
-    align-items: center;
-    background: #2f3640;
-    border-radius: 500px;
-    padding: 5px;
-    position: relative;
-    transition: width 0.4s ease;
-    /* smooth expansion */
-}
-
-/* Input Field */
-.searchInput {
-    flex: 1;
-    border: none;
-    background: none;
-    outline: none;
-    color: white;
-    font-size: 16px;
-    padding: 14px 20px;
-    font-family: 'Poppins', sans-serif;
-    /* Change font here */
-    transition: all 0.4s ease;
-}
-
-/* Placeholder Style */
-.searchInput::placeholder {
-    color: #bbb;
-    font-style: italic;
-}
-
-/* Search Button */
-.searchButton {
-    color: white;
-    position: absolute;
-    right: 8px;
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: linear-gradient(90deg, #2AF598 0%, #009EFD 100%);
-    border: 0;
-    cursor: pointer;
-    transition: transform 0.2s ease;
-    
-}
-
-.searchButton:hover {
-    transform: scale(1.1);
-}
-
-
-@keyframes highlight {
-    0% {
-        background-color: transparent;
-
-    }
-
-    50% {
-        background-color: rgb(255, 255, 255);
-        color: black;
-        opacity: 70%;
-    }
-
-    100% {
-        background-color: rgb(255, 255, 255);
-        color: rgb(0, 0, 0);
-    }
-}
-
-.highlight-animate {
-    animation-name: highlight;
-    animation-duration: 2s;
-    animation-delay: 3s;
-    animation-iteration-count: 1;
-    animation-timing-function: ease-in-out;
-    animation-fill-mode: both;
-}
-
-/* Parallax Section */
-.parallax {
-    position: relative;
+.hero {
     height: 100vh;
-    overflow: hidden;
-}
-
-.parallax::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-image: url('your-image.jpg');
-    /* Replace with your image */
-    background-size: cover;
-    background-position: center;
-    transform: translateY(var(--scrollY, 0));
-    z-index: -1;
-    transition: transform 0.1s linear;
-}
-
-/* Parallax Content */
-.parallax-content {
+    width: 100%;
+    /* full screen height */
+    background: url("assets/hero_image.png") no-repeat center center/cover;
     position: relative;
-    z-index: 1;
-    text-align: center;
-    top: 40%;
-    color: white;
-    font-family: 'Poppins', sans-serif;
 }
 
-/* Other Page Sections */
-.content-section {
-    padding: 50px;
-    background-color: #f4f4f4;
-    font-family: Arial, sans-serif;
+.hero h1 {
+    font-size: 3rem;
+    padding: 20px;
+
 }
 
-@font-face {
-    font-family: 'font1';
-    /* Name you will use in CSS */
-    src: url('fonts/Pacifico/Pacifico-Regular.ttf') format('truetype');
-    /* Path relative to your CSS file */
-    font-weight: normal;
-    font-style: normal;
+
+
+.container {
+
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
 }
 
-/* Scroll to Top button style */
-#scrollTopBtn {
-    display: none;
-    /* hidden by default */
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 99;
-    font-size: 18px;
-    border: none;
-    outline: none;
-    background-color: none;
-    color: white;
-    cursor: pointer;
-    padding: 0;
-    border-radius: 8px;
-    transition: background-color 0.3s ease, opacity 0.4s ease;
+.title_container {
+    /* background-color: blue; */
+    flex: 1;
 }
 
-#scrollTopBtn:hover {
-    background-color:transparent;
+.map_container {
+    /* background-color: red; */
+    flex: 1;
+    padding-right: 50px;
 }
 
-/* Only circular arrow button - no background */
-button {
-  background: none;        /* No rectangle */
-  border: none;
-  padding: 0;
-  margin: 0;
-  cursor: pointer;
+svg {
+    width: 100%;
+    max-width: 1000px;
+    display: block;
+    height: auto;
+
 }
 
-.arrowContainer {
-  padding: 1em;
-  border: 4px solid black;
-  border-radius: 50%;
-  background-color:transparent; /* Change to transparent if you want no fill */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition: transform 250ms, background-color 250ms;
-}
-
-.arrowContainer svg {
-  width: 24px;  /* Icon size */
-  height: 24px;
-}
-
-.arrowContainer:hover {
-  transform: translateY(-3px);
-}
-
-.arrowContainer:active {
-  transform: translateY(1px);
-}
-
-button:hover .arrowContainer::after {
-    transform: translateX(0);
-}
-
-button:hover .arrowContainer {
-    transform: translateX(5px);
-}
-
-button:active .arrowContainer {
-    transform: translateX(8px);
-}
-
-.arrowContainer svg {
-    vertical-align: middle;
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
 }
