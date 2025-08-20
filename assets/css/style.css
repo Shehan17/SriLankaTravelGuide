@@ -79,6 +79,92 @@ svg {
     /* optional: slightly darker border */
 }
 
+
+
+
+.popular_places {
+
+    justify-content: center;
+    text-align: center;
+    /* horizontal */
+    background-color: rgb(6, 1, 10);
+    margin: 0%;
+    padding: 0%;
+    padding-bottom: 60px;
+
+    /* example height */
+}
+
+.popular_places .bar {
+    position: relative;
+    /* needed for overlay */
+    background: url("../hero_image.png")no-repeat center center/cover;
+    width: 100%;
+    height: fit-content;
+    min-width: 100px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+
+}
+
+/* Dark semi-transparent overlay with optional blur */
+.popular_places .bar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(8, 2, 17, 0.555);
+    /* semi-dark overlay */
+    backdrop-filter: blur(4px);
+    /* slight blur */
+    z-index: 1;
+    /* behind text */
+}
+
+
+.popular_places h1 {
+    z-index: 2;
+    font-size: 1.5rem;
+    padding: 10px;
+}
+
+
+.card_container {
+
+    display: flex;
+    justify-content: space-evenly;
+    padding: 50px;
+}
+
+.place_card {
+    height: 250px;
+    width: 200px;
+    background-color: cornflowerblue;
+}
+
+.popular_places button {
+    text-align: center;
+}
+
+
+#tooltip {
+    position: absolute;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    pointer-events: none;
+    /* allows mouse events to pass through */
+    font-size: 0.9rem;
+    display: none;
+    /* hidden by default */
+    z-index: 100;
+    white-space: nowrap;
+}
+
 @media (max-width: 768px) {
     .container {
         flex-direction: column;
