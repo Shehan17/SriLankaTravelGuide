@@ -4,30 +4,27 @@
 <head>
     <title>My Website</title>
     <link rel="stylesheet" href="assets/css/header.css">
-    <link rel="stylesheet" href="assets/css/style2.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
     <?php include 'includes/db_connect.php'; ?>
     <?php include 'includes/header.php'; ?>
 
-    <div class="container">
-        <div class="title_container">
-            <div class="title">
-                <h1>Travel Spot</h1>
-            </div>
+    <div class="hero">
+        <div class="heading_container">
 
-            <div class="fadein3 bodytexttype2">DISCOVER THE BEST PLACE</div>
+            <div class="sub_heading">DISCOVER THE BEST PLACES IN SRI LANKA</div>
+            <img src="assets/hero_image.png" alt="" srcset="">
+            <h1>TRAVEL SPOT</h1>
 
 
-            <div class="littletext fadein2 delayed-text">
-                <h1>
-                    <span class="highlight-animate">Ready to explore the world </span> <br>but don’t know <br>where to start?
-                </h1> <br>Our travel guide gives you the
-                best <br>tips,
-                destinations, and local secrets to help you <br>travel smarter, safer, and with more excitement. <br>Let the
-                journey
-                begin — your adventure starts here.<br>
+
+
+            <div class="heading_description">
+                Ready to explore the world but don’t know where to start? Our travel guide gives you the best tips,
+                destinations, and local secrets to help you travel smarter, safer, and with more excitement. Let the journey
+                begin — your adventure starts here.
             </div>
         </div>
 
@@ -91,13 +88,8 @@
         </div>
     </div>
 
-    <section class="parallax">
-        <div class="parallax-content">
-            <h1>Welcome to My Site</h1>
-            <p>Enjoy the parallax effect as you scroll</p>
-        </div>
-    </section>
 
+<<<<<<< Updated upstream
     <section class="content-section">
         <h2>About</h2>
         <p>About Us – Your Travel Spot 🌍
@@ -122,6 +114,19 @@
     <script src="assets/js/main.js"></script>
 
 
+=======
+
+
+
+
+
+
+
+
+
+    <!-- Scripts -->
+    <script src="assets/js/main.js"></script>
+>>>>>>> Stashed changes
 
 </body>
 
