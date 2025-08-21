@@ -1,50 +1,66 @@
 :root {
-
     --main-bg-color: rgb(43, 29, 29);
     --main-text-color: white;
     --main-primary-color: rgb(66, 54, 19);
-
 }
 
-
 body {
-
     background-color: var(--main-bg-color);
     color: var(--main-text-color);
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
-
 }
 
-
+/* Hero Section */
 .hero {
-    height: 100vh;
+    height: 100vh; /* full screen */
     width: 100%;
-    /* full screen height */
     background: url("../hero_image.png") no-repeat center center/cover;
     position: relative;
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-start; /* align text to left */
     align-items: center;
-
+    color: white;
+    padding-left: 50px;
 }
-
-.hero h1 {
-    font-size: 3rem;
-}
-
-
 
 .heading_container {
-    /* background-color: blue; */
-    flex: 1;
-
-
+    max-width: 600px;
+    text-align: left;
 }
 
+.heading_container h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.heading_container p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.search-bar {
+    margin-bottom: 25px;
+}
+
+.search-bar input {
+    width: 100%;
+    max-width: 400px;
+    padding: 8px 12px;
+    font-size: 16px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+}
+
+.popular_title h2 {
+    font-size: 1.5rem;
+    margin-top: 20px;
+}
+
+/* Map container (optional SVG) */
 .map_container {
-    /* background-color: red; */
     margin-top: 80px;
     flex: 1;
     scale: 0.8;
@@ -55,12 +71,10 @@ svg {
     max-width: 1000px;
     display: block;
     height: auto;
-
 }
 
 .map_container svg path {
     fill: gray;
-    /* keep original color */
     stroke: black;
     stroke-opacity: 0.3;
     stroke-width: 1;
@@ -72,58 +86,38 @@ svg {
 .map_container svg path:hover {
     transform: translateY(-9px);
     fill-opacity: 100%;
-    /* moves path 2px down */
     stroke-opacity: 0.8;
     fill: var(--main-primary-color);
-
-    /* optional: slightly darker border */
 }
 
-
-
-
+/* Popular Places Section */
 .popular_places {
-
     justify-content: center;
     text-align: center;
-    /* horizontal */
     background-color: rgb(6, 1, 10);
-    margin: 0%;
-    padding: 0%;
+    margin: 0;
     padding-bottom: 60px;
-
-    /* example height */
 }
 
 .popular_places .bar {
     position: relative;
-    /* needed for overlay */
-    background: url("../hero_image.png")no-repeat center center/cover;
+    background: url("../hero_image.png") no-repeat center center/cover;
     width: 100%;
     height: fit-content;
-    min-width: 100px;
     display: flex;
     justify-content: center;
     overflow: hidden;
-
 }
 
-/* Dark semi-transparent overlay with optional blur */
 .popular_places .bar::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     background: rgba(8, 2, 17, 0.555);
-    /* semi-dark overlay */
     backdrop-filter: blur(4px);
-    /* slight blur */
     z-index: 1;
-    /* behind text */
 }
-
 
 .popular_places h1 {
     z-index: 2;
@@ -131,25 +125,41 @@ svg {
     padding: 10px;
 }
 
-
+/* Place Cards */
 .card_container {
-
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-evenly;
     padding: 50px;
+    gap: 20px;
 }
 
 .place_card {
     height: 250px;
     width: 200px;
     background-color: cornflowerblue;
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.popular_places button {
-    text-align: center;
+.place_card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
 }
 
+.place_card p {
+    font-size: 0.9rem;
+}
 
+.stars {
+    color: gold;
+    font-size: 18px;
+}
+
+/* Tooltip for map */
 #tooltip {
     position: absolute;
     background-color: rgba(0, 0, 0, 0.8);
@@ -157,16 +167,46 @@ svg {
     padding: 5px 10px;
     border-radius: 4px;
     pointer-events: none;
-    /* allows mouse events to pass through */
     font-size: 0.9rem;
     display: none;
-    /* hidden by default */
     z-index: 100;
     white-space: nowrap;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
-    .container {
+    .hero {
         flex-direction: column;
+        justify-content: center;
+        padding-left: 20px;
+        text-align: center;
     }
+
+    .heading_container {
+        max-width: 90%;
+    }
+
+    .map_container {
+        margin-top: 40px;
+        scale: 0.7;
+    }
+
+    .card_container {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .place_card {
+        width: 90%;
+        height: auto;
+    }
+
+    .search-bar input {
+        max-width: 90%;
+    }
+}
+
+.temp_text_align {
+    padding-left: 20px; /* spacing from left */
 }

@@ -1,0 +1,256 @@
+:root {
+    --main-bg-color: rgb(43, 29, 29);
+    --main-text-color: white;
+    --main-primary-color: rgb(66, 54, 19);
+}
+
+/* Import Local Font */
+@font-face {
+    font-family: "cardsfont";
+    src: url("../fonts/OpenSauceSans-Bold.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Body */
+body {
+    background-color: var(--main-bg-color);
+    color: var(--main-text-color);
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    width: 100%;
+    background: url("../hero_image.png") repeat-y center top;
+    background-size: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    color: var(--main-text-color);
+    padding: 40px 20px;
+    box-sizing: border-box;
+}
+
+.heading_container {
+    max-width: 600px;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.heading_container h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.heading_container p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+/* Search Bar */
+.search-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.search-bar input {
+    width: 300px;
+    max-width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+.search-bar button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--main-primary-color);
+    color: var(--main-text-color);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.search-bar button:hover {
+    background-color: rgb(90, 70, 25);
+}
+
+/* Place Cards */
+.card_container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+    margin: 20px auto;
+    justify-content: center;
+}
+
+.place_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    height: 400px;
+    overflow: hidden;
+    /* ensures image + overlay respect card */
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+    text-decoration: none;
+    color: var(--main-text-color);
+    border-radius: 0;
+    /* no rounded corners */
+}
+
+/* Hover zoom effect */
+.place_card:hover img {
+    transform: scale(1.2);
+}
+
+/* The image is the card background */
+.place_card img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.5s ease;
+}
+
+.place_card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.9) 0%,   /* dark at bottom */
+        rgba(0, 0, 0, 0) 50%      /* transparent at middle and above */
+    );
+    z-index: 1; /* behind text */
+}
+
+
+/* Gradient outline using pseudo-element */
+.place_card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    /* cover the whole card */
+    padding: 1.5px;
+    /* thickness of the outline */
+    border-radius: 0;
+    /* match the card corners */
+    background: linear-gradient(45deg, #000000, #000000, #e7e41a7c);
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: 3;
+    /* above image but below text */
+}
+
+/* Place name (centered) */
+/* Place name (higher on card & wrap if too long) */
+.place_card h3 {
+    position: relative;
+    z-index: 2;
+    margin: 100px;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 0 10px;
+    /* adds horizontal space so text doesn't touch edges */
+    word-wrap: break-word;
+    /* wrap long words to next line */
+    overflow-wrap: break-word;
+    /* ensures wrapping for very long words */
+}
+
+/* District name - bottom left */
+.place_card .district {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 2;
+    font-size: 0.9rem;
+
+    padding: 3px 6px;
+    border-radius: 2px;
+}
+
+/* Rating stars - bottom right */
+.place_card .stars {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    z-index: 2;
+    font-size: 0.9rem;
+
+    padding: 3px 6px;
+    border-radius: 2px;
+    color: gold;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .card_container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        align-items: center;
+        padding: 20px 15px;
+        text-align: center;
+    }
+
+    .heading_container {
+        max-width: 90%;
+        text-align: center;
+    }
+
+    .card_container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+
+    .place_card {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .search-bar {
+        flex-direction: column;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .search-bar input,
+    .search-bar button {
+        width: 100%;
+    }
+}
+
+/* Optional spacing utility */
+.temp_text_align {
+    padding-left: 20px;
+}

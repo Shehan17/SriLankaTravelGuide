@@ -6,7 +6,7 @@
         </div>
 
         <ul class="nav-links">
-            <li><a href="#">Home</a></li>
+            <li><a href="index.php">Home</a></li>
             <li><a href="#">Districts</a></li>
             <li><a href="#">About Us</a></li>
             <li><a href="#">Contact Us</a></li>
