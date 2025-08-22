@@ -1,0 +1,91 @@
+/* ===== Root Variables ===== */
+:root {
+    --main-bg-color: #0e0e0e;
+    --main-text-color: #fff;
+    --card-bg-color: rgba(58, 42, 42, 0.7); /* semi-transparent for cards */
+    --card-hover-bg: rgba(75, 53, 53, 0.7);
+    --primary-color: rgb(66, 54, 19);
+}
+
+/* ===== Body with Background Image ===== */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--main-text-color);
+    background: url('../hero_image.png') center/cover no-repeat fixed;
+    position: relative;
+}
+
+/* Optional dark overlay over the background for readability */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* dark overlay */
+    z-index: -1;
+}
+
+/* ===== District Cards Container ===== */
+.district_container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 1; /* ensure cards are above overlay */
+}
+
+/* ===== District Card Styling ===== */
+.district_card {
+    background: var(--card-bg-color);
+    backdrop-filter: blur(8px); /* optional frosted effect */
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    width: 220px;
+}
+
+.district_card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+}
+
+.district_card img.district_img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.district_card .district_name {
+    display: block;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--main-text-color);
+}
+.page-heading {
+    padding-top: 120px; /* space for nav */
+    text-align: center;
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 50px;
+}
+
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    .district_container { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .district_container { grid-template-columns: 1fr; }
+    .district_card { width: 180px; }
+    .district_card img.district_img { height: 120px; }
+}

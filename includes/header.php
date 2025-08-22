@@ -7,7 +7,7 @@
 
         <ul class="nav-links">
             <li><a href="index.php">Home</a></li>
-            <li><a href="#">Districts</a></li>
+            <li><a href="temp_district.php">Districts</a></li>
             <li><a href="#">About Us</a></li>
             <li><a href="#">Contact Us</a></li>
         </ul>
