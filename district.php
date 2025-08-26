@@ -31,8 +31,8 @@ if (isset($_GET['q']) && $_GET['q'] !== "") {
 $sqlPlaces = "SELECT 
                 p.place_id, 
                 p.place_name, 
-                p.place_short_description, 
-                p.place_average_rating,
+                p.short_description, 
+                p.average_rating,
                 pi.image_path,
                 pi.caption
               FROM place p
@@ -85,7 +85,7 @@ $placesResult = $stmt2->get_result();
                     $imgPath = $row['image_path'] ? $row['image_path'] : 'assets/images/default.jpg';
                     $altText = $row['caption'] ? $row['caption'] : htmlspecialchars($row['place_name']);
                     $districtName = htmlspecialchars($district['name']); // district name
-            
+
                     echo '<a class="place_card" href="place.php?id=' . urlencode($row['place_id']) . '">';
                     echo '<img src="' . htmlspecialchars($imgPath) . '" alt="' . htmlspecialchars($altText) . '">';
                     echo '<h3>' . htmlspecialchars($row['place_name']) . '</h3>';

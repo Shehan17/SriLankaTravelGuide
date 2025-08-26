@@ -9,14 +9,15 @@ document.addEventListener("DOMContentLoaded", function () {
   paths.forEach(path => {
     path.addEventListener('click', () => {
       const district = path.getAttribute('name');
-      tooltip.textContent = district;
-      tooltip.style.display = 'block';
       // Redirect to PHP page with district as GET param
       window.location.href = `district.php?district=${encodeURIComponent(district)}`;
 
       path.addEventListener('mousemove', (e) => {
+
         tooltip.style.left = e.pageX + 10 + 'px'; // slight offset
         tooltip.style.top = e.pageY + 10 + 'px';
+        tooltip.textContent = path.getAttribute('name');
+        tooltip.style.display = 'block';
       });
 
       path.addEventListener('mouseleave', () => {

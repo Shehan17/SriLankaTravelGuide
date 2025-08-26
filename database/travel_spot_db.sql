@@ -1,1 +1,0 @@
-DESCRIBE place_images;
