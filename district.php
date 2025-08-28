@@ -28,11 +28,12 @@ if (isset($_GET['q']) && $_GET['q'] !== "") {
 }
 
 // Fetch places with images (LEFT JOIN to include places without images)
+// Fetch places with images (LEFT JOIN to include places without images)
 $sqlPlaces = "SELECT 
                 p.place_id, 
                 p.place_name, 
-                p.short_description, 
-                p.average_rating,
+                p.place_short_description, 
+                p.place_average_rating,
                 pi.image_path,
                 pi.caption
               FROM place p
@@ -41,11 +42,16 @@ $sqlPlaces = "SELECT
               ORDER BY p.place_name";
 
 $stmt2 = $conn->prepare($sqlPlaces);
+if (!$stmt2) {
+    die("Prepare failed: " . $conn->error); // Optional: shows the exact SQL error
+}
+
 if ($searchQuery) {
     $stmt2->bind_param("iss", $district['district_id'], $q, $q);
 } else {
     $stmt2->bind_param("i", $district['district_id']);
 }
+
 $stmt2->execute();
 $placesResult = $stmt2->get_result();
 ?>
@@ -65,7 +71,7 @@ $placesResult = $stmt2->get_result();
 
     <?php include 'includes/header.php'; ?>
 
-    <section class="hero">
+    
         <h1><br><br><?php echo htmlspecialchars($district['name']); ?></h1>
         <p><?php echo htmlspecialchars($district['description']); ?></p>
 
@@ -100,8 +106,7 @@ $placesResult = $stmt2->get_result();
         </div>
 
 
-    </section>
-
+    
     <script src="assets/js/district.js"></script>
     <?php include 'includes/footer.php'; ?>
 </body>

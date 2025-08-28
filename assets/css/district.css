@@ -13,28 +13,30 @@
 }
 
 /* Body */
+
+/* ===== Body with Background Image ===== */
 body {
     background-color: var(--main-bg-color);
     color: var(--main-text-color);
     margin: 0;
     padding: 0;
     font-family: Arial, Helvetica, sans-serif;
+    color: var(--main-text-color);
+    background: url('../hero_image.png') center/cover no-repeat fixed;
+    position: relative;
 }
 
-/* Hero Section */
-.hero {
-    min-height: 100vh;
+/* Optional dark overlay over the background for readability */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
     width: 100%;
-    background: url("../hero_image.png") repeat-y center top;
-    background-size: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    color: var(--main-text-color);
-    padding: 40px 20px;
-    box-sizing: border-box;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5); /* dark overlay */
+    z-index: -1;
 }
+
 
 .heading_container {
     max-width: 600px;
