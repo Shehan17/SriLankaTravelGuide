@@ -1,24 +1,55 @@
-<nav class="glass-nav">
-    <div class="nav-left">
-        <div class="logo">
-            <img src="assets/header_icons/icon.png" class="nav-logo" alt="Logo">
-            TRAVEL SPOT
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Spot</title>
+    <link rel="stylesheet" href="assets/css/header.css">
+    <link rel="stylesheet" href="assets/css/footer.css">
+
+
+    <?php
+    $page = basename($_SERVER['PHP_SELF']);
+
+    switch ($page) {
+        case 'index.php':
+            echo '<link rel="stylesheet" href="assets/css/style.css">';
+            break;
+        case 'district.php':
+        case 'place.php':
+            echo '<link rel="stylesheet" href="assets/css/district.css">';
+            break;
+        case 'all_districts.php':
+            echo '<link rel="stylesheet" href="assets/css/distric_temp.css">';
+            break;
+    }
+    ?>
+
+</head>
+
+<body>
+    <nav class="glass-nav">
+        <div class="nav-left">
+            <div class="logo">
+                <img src="assets/header_icons/icon.png" class="nav-logo" alt="Logo">
+                TRAVEL SPOT
+            </div>
+
+            <ul class="nav-links">
+                <li><a href="index.php">Home</a></li>
+                <li><a href="all_districts.php">Districts</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
         </div>
 
-        <ul class="nav-links">
-            <li><a href="index.php">Home</a></li>
-            <li><a href="temp_district.php">Districts</a></li>
-            <li><a href="#">About Us</a></li>
-            <li><a href="#">Contact Us</a></li>
-        </ul>
-    </div>
-
-    <div class="nav-right">
-        <div class="nav-search">
-            <input type="text" placeholder="Search..." class="search-input">
-            <img src="assets/header_icons/search_icon.png" alt="Search" class="search-icon">
+        <div class="nav-right">
+            <div class="nav-search">
+                <input type="text" placeholder="Search..." class="search-input">
+                <img src="assets/header_icons/search_icon.png" alt="Search" class="search-icon">
+            </div>
         </div>
-    </div>
-</nav>
+    </nav>
 
-<script src="assets/js/header.js"></script>
+    <script src="assets/js/header.js"></script>

@@ -26,3 +26,13 @@
         &copy; 2025 Your Website Name. All rights reserved.
     </div>
 </footer>
+
+<script src="assets/js/main.js"></script>
+
+<?php if (basename($_SERVER['PHP_SELF']) == 'index.php'): ?>
+    <script src="assets/js//map.js"></script>
+<?php endif; ?>
+
+</body>
+
+</html>

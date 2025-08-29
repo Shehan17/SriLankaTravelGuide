@@ -24,16 +24,19 @@ body {
     color: var(--main-text-color);
     background: url('../hero_image.png') center/cover no-repeat fixed;
     position: relative;
+    padding-top: 70px;
 }
 
 /* Optional dark overlay over the background for readability */
 body::before {
     content: "";
     position: fixed;
-    top: 0; left: 0;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.5); /* dark overlay */
+    background-color: rgba(0, 0, 0, 0.5);
+    /* dark overlay */
     z-index: -1;
 }
 
@@ -138,12 +141,14 @@ body::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        to top,
-        rgba(0, 0, 0, 0.9) 0%,   /* dark at bottom */
-        rgba(0, 0, 0, 0) 50%      /* transparent at middle and above */
-    );
-    z-index: 1; /* behind text */
+    background: linear-gradient(to top,
+            rgba(0, 0, 0, 0.9) 0%,
+            /* dark at bottom */
+            rgba(0, 0, 0, 0) 50%
+            /* transparent at middle and above */
+        );
+    z-index: 1;
+    /* behind text */
 }
 
 
