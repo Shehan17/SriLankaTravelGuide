@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
@@ -480,3 +481,143 @@ COMMIT;
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
 /*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+=======
+-- --------------------------------------------------------
+-- Host:                         127.0.0.1
+-- Server version:               8.4.3 - MySQL Community Server - GPL
+-- Server OS:                    Win64
+-- HeidiSQL Version:             12.8.0.6908
+-- --------------------------------------------------------
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+
+-- Dumping database structure for travel_spot_db
+CREATE DATABASE IF NOT EXISTS `travel_spot_db` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `travel_spot_db`;
+
+-- Dumping structure for table travel_spot_db.district
+CREATE TABLE IF NOT EXISTS `district` (
+  `district_id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `description` text COLLATE utf8mb4_general_ci NOT NULL,
+  PRIMARY KEY (`district_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=26 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Dumping data for table travel_spot_db.district: ~25 rows (approximately)
+INSERT INTO `district` (`district_id`, `name`, `description`) VALUES
+	(1, 'Ampara', 'Ampara District is located in the Eastern Province of Sri Lanka.'),
+	(2, 'Anuradhapura', 'Anuradhapura District is in the North Central Province of Sri Lanka, known for its ancient ruins.'),
+	(3, 'Badulla', 'Badulla District is in the Uva Province of Sri Lanka, known for its hilly terrain and waterfalls.'),
+	(4, 'Batticaloa', 'Batticaloa District is in the Eastern Province of Sri Lanka, famous for its lagoon and beaches.'),
+	(5, 'Colombo', 'Colombo District is the most populous district in Sri Lanka and contains the commercial capital.'),
+	(6, 'Galle', 'Galle District is located in the Southern Province, famous for the Galle Fort.'),
+	(7, 'Gampaha', 'Gampaha District is located in the Western Province of Sri Lanka, north of Colombo.'),
+	(8, 'Hambantota', 'Hambantota District is in the Southern Province, known for its dry zone climate and port.'),
+	(9, 'Jaffna', 'Jaffna District is located in the Northern Province, a cultural hub for Tamil people.'),
+	(10, 'Kalutara', 'Kalutara District is in the Western Province of Sri Lanka, south of Colombo.'),
+	(11, 'Kandy', 'Kandy District is in the Central Province, home to the Temple of the Tooth Relic.'),
+	(12, 'Kegalle', 'Kegalle District is in the Sabaragamuwa Province, known for its lush landscapes.'),
+	(13, 'Kilinochchi', 'Kilinochchi District is located in the Northern Province of Sri Lanka.'),
+	(14, 'Kurunegala', 'Kurunegala District is in the North Western Province, known for its rock formations.'),
+	(15, 'Mannar', 'Mannar District is located in the Northern Province, known for its baobab trees and fishing.'),
+	(16, 'Matale', 'Matale District is in the Central Province of Sri Lanka, known for spice gardens and Sigiriya.'),
+	(17, 'Matara', 'Matara District is in the Southern Province, known for its coastal beauty.'),
+	(18, 'Monaragala', 'Monaragala District is in the Uva Province, a largely agricultural area.'),
+	(19, 'Mullaitivu', 'Mullaitivu District is located in the Northern Province of Sri Lanka.'),
+	(20, 'Nuwara Eliya', 'Nuwara Eliya District is in the Central Province, a hill country known for tea plantations.'),
+	(21, 'Polonnaruwa', 'Polonnaruwa District is in the North Central Province, home to ancient ruins.'),
+	(22, 'Puttalam', 'Puttalam District is in the North Western Province, known for its lagoon and windmills.'),
+	(23, 'Ratnapura', 'Ratnapura District is in the Sabaragamuwa Province, famous for gems.'),
+	(24, 'Trincomalee', 'Trincomalee District is in the Eastern Province, known for its natural harbor and beaches.'),
+	(25, 'Vavuniya', 'Vavuniya District is located in the Northern Province of Sri Lanka.');
+
+-- Dumping structure for table travel_spot_db.image_district
+CREATE TABLE IF NOT EXISTS `image_district` (
+  `dis_image_id` int NOT NULL,
+  `img_loc` varchar(200) NOT NULL DEFAULT '',
+  `district_id` int NOT NULL DEFAULT (0),
+  PRIMARY KEY (`dis_image_id`),
+  KEY `district_id` (`district_id`),
+  CONSTRAINT `district_id` FOREIGN KEY (`district_id`) REFERENCES `district` (`district_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Dumping data for table travel_spot_db.image_district: ~9 rows (approximately)
+INSERT INTO `image_district` (`dis_image_id`, `img_loc`, `district_id`) VALUES
+	(1, 'img/Distric_img/colombo.png', 5),
+	(2, 'img/Distric_img/Auradapura.png', 2),
+	(3, 'img\\Distric_img\\Baddegama.png', 23),
+	(4, 'img\\Distric_img\\Baddegama.png', 1),
+	(5, 'img\\Distric_img\\Baddegama.png', 3),
+	(6, 'img\\Distric_img\\Jaffna.png', 9),
+	(7, 'img/Distric_img/Kaluthara.png', 10),
+	(8, 'img/Distric_img/Hambantota.png', 8),
+	(9, 'img\\Distric_img\\Kurunegala.png', 14),
+	(10, 'img\\Distric_img\\Kandy.png', 11);
+
+-- Dumping structure for table travel_spot_db.place
+CREATE TABLE IF NOT EXISTS `place` (
+  `place_id` int NOT NULL AUTO_INCREMENT,
+  `district_id` int NOT NULL,
+  `place_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `place_short_description` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `place_full_description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL,
+  `place_average_rating` decimal(2,1) NOT NULL DEFAULT '0.0',
+  PRIMARY KEY (`place_id`),
+  KEY `district_id` (`district_id`),
+  CONSTRAINT `place_ibfk_1` FOREIGN KEY (`district_id`) REFERENCES `district` (`district_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Dumping data for table travel_spot_db.place: ~20 rows (approximately)
+INSERT INTO `place` (`place_id`, `district_id`, `place_name`, `place_short_description`, `place_full_description`, `place_average_rating`) VALUES
+	(1, 5, 'Galle Face', 'An expansive urban park by the sea, popular for leisure and food.', 'Galle Face Green is a 5 ha (12 acres) urban park, which stretches for 500 m (1,600 ft) along the coast, in the heart of Colombo, Sri Lanka. The promenade is a popular destination for tourists and residents alike, offering panoramic views of the Indian Ocean, a vibrant street food scene, and kite flying.', 4.5),
+	(2, 5, 'Gangaramaya Temple', 'A beautifully intricate Buddhist temple with a museum and educational center.', 'Gangaramaya Temple is one of the most important temples in Colombo, Sri Lanka, being a mix of modern architecture and cultural essence. The temple complex includes the Vihara (temple), the Cetiya (Pagoda), the Bodhi tree, the Vahalkada, the museum, the library, the residential hall, the Pirivena (educational institute) and the Aloka Pooja (hall for offerings).', 4.7),
+	(3, 5, 'National Museum of Colombo', 'The largest museum in Sri Lanka, showcasing the country\'s rich cultural and natural heritage.', 'The National Museum of Colombo, also known as the Sri Lanka National Museum, is one of the two largest museums in Sri Lanka. It houses a vast collection of artifacts including royal regalia, ancient weapons, and a collection of palm-leaf manuscripts. It offers a comprehensive overview of Sri Lanka\'s history from ancient times to the colonial era.', 4.4),
+	(4, 5, 'Beira Lake', 'A scenic lake in Colombo with tranquil boat rides and city views.', 'Beira Lake is a peaceful lake in central Colombo, perfect for boat rides and relaxation. The lake is home to small islands, including a temple, and is surrounded by walking paths for locals and tourists alike.', 4.3),
+	(5, 5, 'Old Parliament Building', 'Iconic colonial-era building with historical and political significance.', 'Built during the British colonial period, the Old Parliament Building in Colombo is a landmark of political and architectural heritage. Visitors admire its neoclassical design and historical importance in the country’s legislative history.', 4.2),
+	(6, 5, 'Independence Square', 'A landmark monument celebrating Sri Lanka’s independence with gardens.', 'Independence Square in Colombo commemorates Sri Lanka’s independence from British rule. It features statues, expansive gardens, walking paths, and serves as a cultural and historical focal point for visitors.', 4.5),
+	(7, 5, 'Viharamahadevi Park', 'A spacious park with gardens, playgrounds, and a large Buddha statue.', 'Viharamahadevi Park is Colombo’s largest public park, featuring lush gardens, children’s playgrounds, and a prominent Buddha statue. It is a popular spot for families and tourists to relax and enjoy nature.', 4.4),
+	(8, 5, 'Pettah Market', 'Bustling market famous for spices, textiles, and vibrant local life.', 'Pettah Market is a busy commercial hub in Colombo, offering a wide variety of goods such as spices, textiles, electronics, and street food. It provides an authentic local shopping experience.', 4.3),
+	(9, 5, 'Colombo Lighthouse', 'A historic lighthouse offering coastal views and photo opportunities.', 'The Colombo Lighthouse stands as a significant coastal landmark, guiding ships and providing scenic views of the harbor. It is a popular spot for photography and sightseeing.', 4.2),
+	(10, 5, 'Dutch Hospital Colombo', 'Colonial-era complex converted into restaurants, shops, and bars.', 'The Dutch Hospital in Colombo is one of the oldest buildings in the city, transformed into a commercial and entertainment hub. Visitors can enjoy dining, shopping, and historical architecture in a vibrant setting.', 4.5),
+	(11, 6, 'Galle Fort', 'A UNESCO World Heritage Site with colonial-era architecture and ocean views.', 'Galle Fort, built first by the Portuguese and later fortified by the Dutch, is one of Sri Lanka’s most iconic landmarks. The fort is a living city with cobblestone streets, churches, museums, cafes, and boutique shops. Its ramparts overlook the Indian Ocean, making it a favorite sunset spot.', 4.8),
+	(12, 6, 'Jungle Beach, Unawatuna', 'A hidden beach surrounded by jungle, perfect for snorkeling.', 'Jungle Beach near Unawatuna is a small, secluded bay with golden sand and turquoise waters. The calm sea makes it a great snorkeling destination where visitors can see coral and tropical fish. Its remote atmosphere attracts those seeking peace away from crowded beaches.', 4.6),
+	(13, 6, 'Unawatuna Beach', 'A popular crescent-shaped beach ideal for swimming and nightlife.', 'Unawatuna is one of Sri Lanka’s most famous beaches, known for its lively atmosphere and safe swimming conditions. It features beachside restaurants, bars, and guesthouses, making it a favorite for both relaxation and nightlife. Sunsets here are particularly stunning.', 4.7),
+	(14, 6, 'Japanese Peace Pagoda', 'A serene Buddhist stupa offering panoramic coastal views.', 'Built by Japanese monks, the Peace Pagoda near Unawatuna symbolizes harmony and non-violence. Located on a hilltop, it offers 360° views of Galle’s coast and jungle. It’s also a peaceful place for meditation and reflection.', 4.5),
+	(15, 6, 'National Maritime Museum', 'A museum showcasing Sri Lanka’s rich maritime history.', 'Situated inside Galle Fort, the National Maritime Museum displays shipwreck artifacts, ancient maps, and models of traditional boats. It highlights Sri Lanka’s long relationship with trade, navigation, and ocean life.', 4.3),
+	(16, 6, 'Galle Lighthouse', 'A picturesque lighthouse on the edge of Galle Fort.', 'A picturesque lighthouse on the edge of Galle Fort.', 4.6),
+	(17, 6, 'Dutch Reformed Church (Groote Kerk)', 'A historic 18th-century church inside Galle Fort.', 'A historic 18th-century church inside Galle Fort.', 4.4),
+	(18, 6, 'Sea Turtle Hatchery (Habaraduwa)', 'A conservation project protecting endangered sea turtles.', 'The Habaraduwa Turtle Hatchery rescues turtle eggs from local beaches, incubates them safely, and releases hatchlings into the sea. Visitors can learn about different turtle species and even witness baby turtles being released at sunset.', 4.5),
+	(19, 6, 'Stilt Fishermen in Koggala', 'A traditional fishing method unique to Sri Lanka’s southern coast.', 'Near Galle, fishermen still practice the centuries-old method of stilt fishing, where they balance on wooden poles anchored in shallow waters. Tourists can watch or even try the technique while learning about its cultural heritage.', 4.2),
+	(20, 6, 'Rumassala Hill', 'A legendary hill linked to the Ramayana epic with rare plants.', 'Rumassala Hill is a forested headland said to be part of a Himalayan mountain dropped by Hanuman during the Ramayana legend. The hill is rich in medicinal plants and offers hiking trails with views of Galle’s coastline.', 4.4);
+
+-- Dumping structure for table travel_spot_db.place_images
+CREATE TABLE IF NOT EXISTS `place_images` (
+  `image_id` int NOT NULL AUTO_INCREMENT,
+  `place_id` int NOT NULL,
+  `image_path` varchar(255) COLLATE utf8mb4_general_ci NOT NULL,
+  `caption` varchar(255) COLLATE utf8mb4_general_ci DEFAULT NULL,
+  PRIMARY KEY (`image_id`),
+  KEY `place_id` (`place_id`),
+  CONSTRAINT `place_images_ibfk_1` FOREIGN KEY (`place_id`) REFERENCES `place` (`place_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=102 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- Dumping data for table travel_spot_db.place_images: ~3 rows (approximately)
+INSERT INTO `place_images` (`image_id`, `place_id`, `image_path`, `caption`) VALUES
+	(1, 1, '/img/Galle_Face.jpg', 'Galle Face'),
+	(2, 4, '/img/Beriya_Lake.jpg', 'Beriya Lake'),
+	(3, 11, '/img/Galle_Fort.jpg', 'Galle Fort');
+
+/*!40103 SET TIME_ZONE=IFNULL(@OLD_TIME_ZONE, 'system') */;
+/*!40101 SET SQL_MODE=IFNULL(@OLD_SQL_MODE, '') */;
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40111 SET SQL_NOTES=IFNULL(@OLD_SQL_NOTES, 1) */;
+>>>>>>> Stashed changes

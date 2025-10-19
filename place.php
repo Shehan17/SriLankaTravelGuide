@@ -6,7 +6,7 @@ include 'includes/header.php';
 $placeID = isset($_GET['id']) ? trim($_GET['id']) : "";
 
 if ($placeID === "") {
-    die("<h2>No place selected</h2>");
+    die("<h2>No place selected!</h2>");
 }
 
 // Fetch place details including latitude and longitude
