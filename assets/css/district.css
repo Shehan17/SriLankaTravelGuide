@@ -12,22 +12,18 @@
     font-style: normal;
 }
 
-/* Body */
-
 /* ===== Body with Background Image ===== */
 body {
     background-color: var(--main-bg-color);
     color: var(--main-text-color);
     margin: 0;
-    padding: 0;
+    padding: 0; /* removed padding-top for full vertical centering */
     font-family: Arial, Helvetica, sans-serif;
-    color: var(--main-text-color);
     background: url('../hero_image.png') center/cover no-repeat fixed;
     position: relative;
-    padding-top: 70px;
 }
 
-/* Optional dark overlay over the background for readability */
+/* Dark overlay for readability */
 body::before {
     content: "";
     position: fixed;
@@ -36,30 +32,45 @@ body::before {
     width: 100%;
     height: 100%;
     background-color: rgba(0, 0, 0, 0.5);
-    /* dark overlay */
     z-index: -1;
 }
 
-
-.heading_container {
-    max-width: 600px;
-    text-align: left;
-    margin-bottom: 30px;
+/* =========================
+   HERO / DISTRICT SECTION
+   ========================= */
+.district-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;      /* horizontal centering */
+    justify-content: center;  /* vertical centering */
+    text-align: center;
+    min-height: 40vh;        /* full viewport height */
+    padding: 0 20px;
+    margin-bottom: 50px;
 }
 
-.heading_container h1 {
+.district-hero .heading_container {
+    max-width: 700px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.district-hero .heading_container h1 {
     font-size: 3rem;
     margin-bottom: 15px;
 }
 
-.heading_container p {
+.district-hero .heading_container p {
     font-size: 1.2rem;
     margin-bottom: 25px;
+    color: #f0f0f0;
 }
 
 /* Search Bar */
 .search-bar {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 30px;
@@ -90,15 +101,17 @@ body::before {
     background-color: rgb(90, 70, 25);
 }
 
-/* Place Cards */
+/* =========================
+   PLACE CARD GRID (CENTERED)
+   ========================= */
 .card_container {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 30px;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1200px; /* limits max width */
     padding: 0 20px;
-    margin: 20px auto;
+    margin: 0 auto 50px auto; /* centers the grid */
     justify-content: center;
 }
 
@@ -110,14 +123,12 @@ body::before {
     align-items: center;
     height: 400px;
     overflow: hidden;
-    /* ensures image + overlay respect card */
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     transition: transform 0.3s ease;
     text-decoration: none;
     color: var(--main-text-color);
     border-radius: 0;
-    /* no rounded corners */
 }
 
 /* Hover zoom effect */
@@ -125,7 +136,7 @@ body::before {
     transform: scale(1.2);
 }
 
-/* The image is the card background */
+/* Card image background */
 .place_card img {
     position: absolute;
     top: 0;
@@ -137,44 +148,32 @@ body::before {
     transition: transform 0.5s ease;
 }
 
+/* Gradient overlay */
 .place_card::before {
     content: "";
     position: absolute;
     inset: 0;
     background: linear-gradient(to top,
             rgba(0, 0, 0, 0.9) 0%,
-            /* dark at bottom */
-            rgba(0, 0, 0, 0) 50%
-            /* transparent at middle and above */
-        );
+            rgba(0, 0, 0, 0) 50%);
     z-index: 1;
-    /* behind text */
 }
 
-
-/* Gradient outline using pseudo-element */
+/* Gradient border outline */
 .place_card::after {
     content: "";
     position: absolute;
     inset: 0;
-    /* cover the whole card */
     padding: 1.5px;
-    /* thickness of the outline */
-    border-radius: 0;
-    /* match the card corners */
     background: linear-gradient(45deg, #000000, #000000, #e7e41a7c);
-    -webkit-mask:
-        linear-gradient(#fff 0 0) content-box,
-        linear-gradient(#fff 0 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: destination-out;
     mask-composite: exclude;
     pointer-events: none;
     z-index: 3;
-    /* above image but below text */
 }
 
 /* Place name (centered) */
-/* Place name (higher on card & wrap if too long) */
 .place_card h3 {
     position: relative;
     z-index: 2;
@@ -183,11 +182,8 @@ body::before {
     font-size: 1.8rem;
     font-weight: bold;
     padding: 0 10px;
-    /* adds horizontal space so text doesn't touch edges */
     word-wrap: break-word;
-    /* wrap long words to next line */
     overflow-wrap: break-word;
-    /* ensures wrapping for very long words */
 }
 
 /* District name - bottom left */
@@ -197,7 +193,6 @@ body::before {
     left: 10px;
     z-index: 2;
     font-size: 0.9rem;
-
     padding: 3px 6px;
     border-radius: 2px;
 }
@@ -209,29 +204,32 @@ body::before {
     right: 10px;
     z-index: 2;
     font-size: 0.9rem;
-
     padding: 3px 6px;
     border-radius: 2px;
     color: gold;
 }
 
-/* Responsive */
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
 @media (max-width: 1024px) {
     .card_container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     }
 }
 
 @media (max-width: 768px) {
-    .hero {
-        align-items: center;
-        padding: 20px 15px;
-        text-align: center;
+    .district-hero {
+        min-height: auto;
+        padding: 60px 20px;
     }
 
-    .heading_container {
-        max-width: 90%;
-        text-align: center;
+    .district-hero .heading_container h1 {
+        font-size: 2.2rem;
+    }
+
+    .district-hero .heading_container p {
+        font-size: 1rem;
     }
 
     .card_container {
@@ -257,7 +255,7 @@ body::before {
     }
 }
 
-/* Optional spacing utility */
+/* Utility */
 .temp_text_align {
     padding-left: 20px;
 }

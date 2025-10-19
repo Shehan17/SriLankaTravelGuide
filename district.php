@@ -28,7 +28,6 @@ if (isset($_GET['q']) && $_GET['q'] !== "") {
 }
 
 // Fetch places with images (LEFT JOIN to include places without images)
-// Fetch places with images (LEFT JOIN to include places without images)
 $sqlPlaces = "SELECT 
                 p.place_id, 
                 p.place_name, 
@@ -39,11 +38,11 @@ $sqlPlaces = "SELECT
               FROM place p
               LEFT JOIN place_images pi ON pi.place_id = p.place_id
               WHERE p.district_id = ? $searchQuery
-              ORDER BY p.place_average_rating desc";
+              ORDER BY p.place_average_rating DESC";
 
 $stmt2 = $conn->prepare($sqlPlaces);
 if (!$stmt2) {
-    die("Prepare failed: " . $conn->error); // Optional: shows the exact SQL error
+    die("Prepare failed: " . $conn->error);
 }
 
 if ($searchQuery) {
@@ -56,30 +55,31 @@ $stmt2->execute();
 $placesResult = $stmt2->get_result();
 ?>
 
-
-
 <?php include 'includes/header.php'; ?>
 
+<!-- ===== District Hero Section ===== -->
+<div class="district-hero">
+    <div class="heading_container">
+        <h1><?php echo htmlspecialchars($district['name']); ?></h1>
+        <p><?php echo htmlspecialchars($district['description']); ?></p>
+    </div>
 
-<h1><br><br><?php echo htmlspecialchars($district['name']); ?></h1>
-<p><?php echo htmlspecialchars($district['description']); ?></p>
+    <form method="GET" class="search-bar">
+        <input type="hidden" name="district" value="<?php echo htmlspecialchars($districtName); ?>">
+        <input type="text" name="q" placeholder="Search for places..."
+            value="<?php echo isset($_GET['q']) ? htmlspecialchars($_GET['q']) : ''; ?>">
+        <button type="submit">Search</button>
+    </form>
+</div>
 
-<!-- Search Form -->
-<form method="GET" class="search-bar">
-    <input type="hidden" name="district" value="<?php echo htmlspecialchars($districtName); ?>">
-    <input type="text" name="q" placeholder="Search for places..."
-        value="<?php echo isset($_GET['q']) ? htmlspecialchars($_GET['q']) : ''; ?>">
-    <button type="submit">Search</button>
-</form>
-
-<!-- Places -->
+<!-- ===== Places Grid ===== -->
 <div class="card_container">
     <?php
     if ($placesResult->num_rows > 0) {
         while ($row = $placesResult->fetch_assoc()) {
             $imgPath = $row['image_path'] ? $row['image_path'] : 'assets/images/default.jpg';
             $altText = $row['caption'] ? $row['caption'] : htmlspecialchars($row['place_name']);
-            $districtName = htmlspecialchars($district['name']); // district name
+            $districtName = htmlspecialchars($district['name']);
 
             echo '<a class="place_card" href="place.php?id=' . urlencode($row['place_id']) . '">';
             echo '<img src="' . htmlspecialchars($imgPath) . '" alt="' . htmlspecialchars($altText) . '">';
@@ -94,9 +94,6 @@ $placesResult = $stmt2->get_result();
     ?>
 </div>
 
-
-
 <script src="assets/js/district.js"></script>
 <?php include 'includes/footer.php'; ?>
-
 <?php $conn->close(); ?>
