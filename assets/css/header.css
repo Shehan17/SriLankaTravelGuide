@@ -1,172 +1,190 @@
 /* ================= Glass Navigation Bar ================= */
 .glass-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 20px;
-  background: rgba(0, 0, 0, 0.10);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  z-index: 9999;
-  color: #FDF6EA;
-  font-family: Arial, sans-serif;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 20px;
+    background: rgba(0, 0, 0, 0.10);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    color: #FDF6EA;
+    font-family: Arial, sans-serif;
 }
 
 /* ================= Left Container (Logo + Links) ================= */
 .nav-left {
-  display: flex;
-  align-items: center;
-  gap: 60px;
-  /* spacing between logo and links */
+    display: flex;
+    align-items: center;
+    gap: 60px;
 }
 
-
-/* Logo */
 .glass-nav .logo {
-  font-family: 'Headerlogofont', Arial, sans-serif;
-  font-weight: bold;
-  font-size: 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  letter-spacing: 1px;
+    font-family: 'Headerlogofont', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 1px;
 }
 
-/* Logo Font */
 @font-face {
-  font-family: 'Headerlogofont';
-  src: url('../fonts/header_font_Montserrat.ttf') format('truetype');
-  font-weight: bold;
-  font-style: normal;
-
+    font-family: 'Headerlogofont';
+    src: url('../fonts/header_font_Montserrat.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
 }
 
-/* Logo image */
 .nav-logo {
-  width: 40px;
-  height: auto;
+    width: 40px;
+    height: auto;
 }
 
-/* Navigation links */
 .nav-links {
-  list-style: none;
-  display: flex;
-  gap: 25px;
-  margin: 0;
-  padding: 7px 0;
-  position: relative;
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    margin: 0;
+    padding: 7px 0;
+    position: relative;
 }
 
-/* Links style */
 .nav-links li a {
-  text-decoration: none;
-  color: #FDF6EA;
-  font-size: 1rem;
-  transition: color 0.3s ease;
+    text-decoration: none;
+    color: #FDF6EA;
+    font-size: 1rem;
+    transition: color 0.3s ease;
 }
 
 .nav-links li a:hover {
-  color: #f0f0f0;
+    color: #f0f0f0;
 }
 
 /* ================= Right Container (Search) ================= */
 .nav-right {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-right: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-right: 20px;
 }
 
-/* Search Box */
-.nav-search {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  /* space between input and icon */
-  width: 100px;
-  /* collapsed width */
-  height: 30px;
-  border-radius: 20px;
-  border: 2px solid white;
-  background: rgba(255, 255, 255, 0.15);
-  cursor: pointer;
-  transition: width 0.4s ease, background 0.3s ease;
-  padding: 0 10px;
+/* ================= Search Bar ================= */
+
+
+/* Form inside nav-search */
+.nav-search .search-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;                  
+    width: 150px;               /* collapsed width (only shows button) */
+    max-width: 250px;           /* max width when expanded */
+    height: 36px;
+    border-radius: 20px;
+    border: 2px solid white;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0 8px;
+    transition: width 0.3s ease, background 0.3s ease;
+    overflow: hidden;           /* hides input when collapsed */
 }
 
-/* Search input */
-.nav-search input {
-  flex: 1;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: white;
-  font-size: 1rem;
-  width: 0;
-  opacity: 0;
-  transition: width 0.4s ease, opacity 0.4s ease;
+/* Expand input on hover/focus */
+.nav-search .search-form:hover,
+.nav-search .search-form:focus-within {
+    width: 250px;
+    background: rgba(255, 255, 255, 0.25);
 }
 
-/* Search icon image */
-.nav-search .search-icon {
-  width: 20px;
-  height: 20px;
-  pointer-events: none;
-  /* allows clicking input */
-  object-fit: contain;
-  transition: margin 0.4s ease;
+/* Input styling */
+.nav-search .search-input {
+    flex: 1;                    
+    font-size: 1rem;
+    padding: 6px 10px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    border-radius: 15px;
+    width: 0;                   /* hidden initially */
+    opacity: 0;
+    transition: width 0.3s ease, opacity 0.3s ease;
 }
 
-/* Expand search box on hover/focus */
-.nav-search:hover,
-.nav-search:focus-within {
-  width: 200px;
-  background: rgba(255, 255, 255, 0.15);
+/* Show input when form expands */
+.nav-search .search-form:hover .search-input,
+.nav-search .search-form:focus-within .search-input {
+    width: 100%;
+    opacity: 1;
 }
 
-/* Show input when expanded */
-.nav-search:hover input,
-.nav-search:focus-within input {
-  width: 100%;
-  opacity: 1;
+/* Search button styling */
+.nav-search .search-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
 }
 
-/* Move icon slightly when expanded (optional) */
-.nav-search:hover .search-icon,
-.nav-search:focus-within .search-icon {
-  margin-left: 0;
+.nav-search .search-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.2s ease;
+}
+
+.nav-search .search-btn:hover img {
+   
 }
 
 /* ================= Responsive adjustments ================= */
 @media (max-width: 768px) {
-  .nav-left {
-    gap: 30px;
-  }
+    .nav-search .search-form {
+        width: 36px;
+        height: 32px;
+    }
 
-  .nav-links {
-    gap: 15px;
-  }
+    .nav-search .search-form:hover,
+    .nav-search .search-form:focus-within {
+        width: 180px;
+    }
 
-  .nav-search:hover,
-  .nav-search:focus-within {
-    width: 150px;
-  }
+    .nav-search .search-input {
+        font-size: 0.9rem;
+    }
+
+    .nav-search .search-btn {
+        width: 28px;
+        height: 28px;
+    }
+
+    .nav-left {
+        gap: 30px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
 }
 
+/* Nav link underline animation */
 .nav-links::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  height: 4px;
-  border-radius: 2px;
-  width: 0;
-  background-color: white;
-  transition: width 0.3s ease;
-  transform-origin: left;
-  /* <-- controls which side grows/shrinks */
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    border-radius: 2px;
+    width: 0;
+    background-color: white;
+    transition: width 0.3s ease;
+    transform-origin: left;
 }

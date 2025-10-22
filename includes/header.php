@@ -38,18 +38,27 @@
 
             <ul class="nav-links">
                 <li><a href="index.php">Home</a></li>
+
                 <li><a href="all_districts.php">Districts</a></li>
                 <li><a href="#">About Us</a></li>
                 <li><a href="#">Contact Us</a></li>
             </ul>
         </div>
-
         <div class="nav-right">
-            <div class="nav-search">
-                <input type="text" placeholder="Search..." class="search-input">
-                <img src="assets/header_icons/search_icon.png" alt="Search" class="search-icon">
+            <div class="nav-right">
+                <div class="nav-search">
+                    <form action="search_results.php" method="GET" class="search-form">
+                        <input type="text" name="q" placeholder="Search..." class="search-input" required>
+                        <button type="submit" class="search-btn">
+                            <img src="assets/header_icons/search_icon.png" alt="Search">
+                        </button>
+                    </form>
+                </div>
             </div>
+
         </div>
+        </div>
+
     </nav>
 
     <script src="assets/js/header.js"></script>

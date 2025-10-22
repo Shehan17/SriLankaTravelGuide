@@ -44,15 +44,17 @@ body::before {
     align-items: center;      /* horizontal centering */
     justify-content: center;  /* vertical centering */
     text-align: center;
-    min-height: 40vh;        /* full viewport height */
+    min-height: 60vh;        /* full viewport height */
     padding: 0 20px;
     margin-bottom: 50px;
+    
 }
 
 .district-hero .heading_container {
     max-width: 700px;
     text-align: center;
     margin-bottom: 25px;
+    
 }
 
 .district-hero .heading_container h1 {
@@ -73,7 +75,7 @@ body::before {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .search-bar input {
@@ -85,21 +87,44 @@ body::before {
     border: none;
     outline: none;
 }
-
 .search-bar button {
     padding: 10px 20px;
     font-size: 16px;
-    border-radius: 8px;
-    border: none;
-    background-color: var(--main-primary-color);
-    color: var(--main-text-color);
+    border: none; /* completely borderless */
+    background: rgba(255, 255, 255, 0.05); /* mostly transparent */
+    color: white;
     cursor: pointer;
-    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s;
+}
+
+/* Glow effect */
+.search-bar button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150%;
+    height: 150%;
+    background: rgba(0, 150, 255, 0.3); /* blue glow */
+    filter: blur(20px);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+    transition: opacity 0.3s, transform 0.3s;
+    border-radius: 50%;
+    z-index: -1; /* behind text */
+}
+
+.search-bar button:hover::before {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2); /* pulse on hover */
 }
 
 .search-bar button:hover {
-    background-color: rgb(90, 70, 25);
+    color: #00f0ff; /* optional glowing text color */
 }
+
 
 /* =========================
    PLACE CARD GRID (CENTERED)
