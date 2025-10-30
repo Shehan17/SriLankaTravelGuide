@@ -75,7 +75,7 @@ body::before {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 0px;
 }
 
 .search-bar input {

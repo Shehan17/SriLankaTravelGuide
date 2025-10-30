@@ -1,0 +1,327 @@
+/* ======== Body & Base ======== */
+body {
+    font-family: 'Arial', sans-serif;
+    background: #121212;
+    color: #e0e0e0;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ======== Admin Sidebar Navigation ======== */
+.admin-nav {
+    width: 220px;
+    background: #1f1f1f;
+    height: 100vh;
+    position: fixed;
+    padding: 30px 20px;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.5);
+}
+
+.admin-nav h2 {
+    margin-top: 0;
+    font-size: 1.8em;
+    color: #FFD700;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.admin-nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+.admin-nav ul li {
+    margin: 20px 0;
+}
+
+.admin-nav ul li a {
+    color: #e0e0e0;
+    text-decoration: none;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.admin-nav ul li a:hover {
+    background: #FFD700;
+    color: #121212;
+}
+
+/* ======== Admin Content Area ======== */
+.admin-content {
+    margin-left: 240px; /* keeps space for sidebar */
+    padding: 40px 30px;
+}
+
+/* ======== Login Form ======== */
+.login-form {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: #1f1f1f;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.login-form input,
+.login-form button {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 1.1em;
+}
+
+.login-form input {
+    background: #2a2a2a;
+    color: #fff;
+}
+
+.login-form button {
+    background: #FFD700;
+    color: #121212;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-form button:hover {
+    background: #e6c200;
+}
+
+/* ======== Tables ======== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1f1f1f;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table th {
+    background: #2a2a2a;
+    color: #FFD700;
+    font-weight: 600;
+}
+
+table tr {
+    border-bottom: 1px solid #333;
+}
+
+table tr:hover {
+    background: rgba(255, 215, 0, 0.1);
+}
+
+/* Optional: Rounded table corners for the first & last row */
+table tr:first-child th:first-child {
+    border-top-left-radius: 10px;
+}
+table tr:first-child th:last-child {
+    border-top-right-radius: 10px;
+}
+table tr:last-child td:first-child {
+    border-bottom-left-radius: 10px;
+}
+table tr:last-child td:last-child {
+    border-bottom-right-radius: 10px;
+}
+
+/* ======== Buttons in Tables ======== */
+button {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+/* ===== Slider / Header Panel ===== */
+.admin-slider {
+    background: linear-gradient(135deg, #2b2b2b, #1a1a1a);
+    color: white; /* ensures text is visible */
+    padding: 40px 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+
+
+.admin-slider .slider-content {
+    position: relative;
+    color: #FFD700;
+}
+
+.admin-slider h1 {
+    font-size: 28px;
+    color: #FFD700; /* gold accent */
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.admin-slider p {
+    font-size: 15px;
+    color: #ccc;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* ===== Buttons ===== */
+.btn-add, .btn-edit, .btn-delete {
+    display: inline-block;
+    text-decoration: none;
+    padding: 6px 12px;
+    margin: 2px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    font-size: 0.95em;
+}
+
+.btn-add {
+    background: #FFD700;
+    color: #121212;
+}
+
+.btn-add:hover {
+    background: #e6c200;
+}
+
+.btn-edit {
+    background: #1e90ff;
+    color: #fff;
+}
+
+.btn-edit:hover {
+    background: #187bcd;
+}
+
+.btn-delete {
+    background: #ff4c4c;
+    color: #fff;
+}
+
+.btn-delete:hover {
+    background: #e03b3b;
+}
+
+/* ===== Table Styling ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1f1f1f;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+table th {
+    background: #2a2a2a;
+    color: #FFD700;
+    font-weight: 600;
+}
+
+table tr {
+    border-bottom: 1px solid #333;
+}
+
+table tr:hover {
+    background: rgba(255, 215, 0, 0.05);
+}
+
+/* ===== Admin Content Container ===== */
+.admin-content {
+    margin-left: 240px;
+    padding: 0px 30px;
+}
+.comments-section {
+    background: #1f1f1f;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 30px;
+}
+
+.comment-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background: #2a2a2a;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: background 0.3s ease;
+}
+
+.comment-card:hover {
+    background: #333;
+}
+
+.profile-pic {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-content h4 {
+    margin: 0;
+    color: #FFD700;
+    font-size: 16px;
+}
+
+.comment-content p {
+    color: #ccc;
+    margin: 5px 0;
+}
+
+.no-comments {
+    color: #888;
+    font-style: italic;
+    text-align: center;
+}
+
+
+.dashboard-cards .card {
+    flex: 1 1 200px;
+    background: #1f1f1f;
+    color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+    transition: 0.3s;
+}
+
+.dashboard-cards .card:hover {
+    background: #2a2a2a;
+    box-shadow: 0 6px 12px rgba(0,0,0,0.7);
+}
+
+.dashboard-cards .card h2 {
+    font-size: 36px;
+    margin: 0;
+    color: #FFD700;
+}
+
+.dashboard-cards .card p {
+    margin-top: 5px;
+    font-size: 16px;
+    color: #ccc;
+}

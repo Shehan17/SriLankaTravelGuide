@@ -1,0 +1,197 @@
+/* ---------------- FONTS ---------------- */
+@font-face {
+    font-family: 'Dongle';
+    src: url('../fonts/Dongle-Light.ttf') format('truetype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'FounFree';
+    src: url('../fonts/FounFreeRegular-gw1GR.otf') format('opentype');
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Roboto';
+    src: url('../fonts/Roboto-Regular.ttf') format('truetype');
+    font-weight: 400;
+}
+
+/* ---------------- BASE BODY ---------------- */
+body {
+    background-color: rgb(43, 29, 29);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Dongle', sans-serif;
+}
+
+/* ---------------- PLACE SECTION ---------------- 
+    if you want to change the size of the discription of the place */
+.place-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 90px 50px;
+    max-width: 1500px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.place-container h1 {
+    font-family: 'FounFree', sans-serif;
+    font-size: 100px;
+    margin-bottom: 0px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.quote-line {
+    font-style: italic;
+    font-size: 2.2em;
+    margin-bottom: 0px;
+    color: #ffd700;
+    font-family: 'Dongle', sans-serif;
+}
+
+.place-description {
+    line-height: 1.0;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    white-space: pre-line;
+    color: #fff;
+    font-family: 'Dongle', sans-serif;
+}
+
+/* ---------------- MAP SECTION ---------------- */
+.map-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 50px;
+}
+
+.map-card {
+    width: 800px;
+    height: 450px;
+    border-radius: 25px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    position: relative;
+}
+
+.map-card iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.map-card .view-map-btn {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 12px 25px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-family: 'Dongle', sans-serif;
+    font-weight: 600;
+    font-size: 1.9em;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.map-card .view-map-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateX(-50%) translateY(-3px);
+}
+
+.share-links {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.share-btn {
+    background: rgba(255, 255, 255, 0.9);
+    color: #333;
+    padding: 8px 15px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9em;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    font-family: 'Dongle', sans-serif;
+}
+
+.share-btn:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+    .map-card {
+        width: 95%;
+        height: 300px;
+    }
+}
+
+/* =============== BACK TO TOP BUTTON STYLE =============== */
+#backToTop {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: none;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.6s ease, transform 0.4s ease;
+    opacity: 0;
+    visibility: hidden;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#backToTop img {
+    width: 40px;
+    /* adjust size */
+    height: auto;
+    transition: transform 0.6s ease;
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop.hide {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+}
+
+#backToTop:hover {
+    background: rgba(255, 215, 0, 0.4);
+}
+
+#backToTop:hover img {
+    transform: scale(1.2);
+    /* subtle zoom effect on hover */
+}

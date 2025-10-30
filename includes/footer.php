@@ -8,9 +8,9 @@
         <div class="footer-section links">
             <h3>Quick Links</h3>
             <ul>
-                <li><a href="#">Home</a></li>
+                <li><a href="index.php">Home</a></li>
                 <li><a href="#">Popular Places</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="about_us.php">Contact</a></li>
                 <li><a href="#">Blog</a></li>
             </ul>
         </div>
@@ -23,7 +23,7 @@
     </div>
 
     <div class="footer-bottom">
-        &copy; 2025 Your Website Name. All rights reserved.
+        &copy; 2025 TravelSpot.lk All rights reserved.
     </div>
 </footer>
 

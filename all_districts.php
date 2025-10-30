@@ -1,50 +1,55 @@
 <?php
 include 'includes/db_connect.php';
+include 'includes/header.php'; ?>
 
-// Fetch districts
-$sql = "
-SELECT 
-    d.district_id,
-    d.name,
-    COALESCE(img.img_loc, 'assets/images/default-district.png') AS image_path
-FROM district d
-LEFT JOIN (
-    SELECT district_id, MIN(img_loc) AS img_loc
-    FROM image_district
-    GROUP BY district_id
-) img ON d.district_id = img.district_id
-ORDER BY d.name ASC;
-";
-$result = $conn->query($sql);
+<link rel="stylesheet" href="assets/css/all_districts.css">
+<?php
+
+// Fetch all districts
+$sql = "SELECT district_id, name FROM district ORDER BY name ASC";
+$districtResult = $conn->query($sql);
+
+// Fetch all district images
+$districtImages = [];
+$sqlImages = "SELECT district_id, image_path, caption 
+              FROM place_images
+              ORDER BY district_id, image_id ASC";
+$imageResult = $conn->query($sqlImages);
+
+if ($imageResult && $imageResult->num_rows > 0) {
+    while ($img = $imageResult->fetch_assoc()) {
+        $districtId = $img['district_id'];
+        if (!isset($districtImages[$districtId])) {
+            $districtImages[$districtId] = [];
+        }
+        $districtImages[$districtId][] = $img;
+    }
+}
+
 ?>
 
+<div class="page-heading">Explore Districts</div>
 
-<?php include 'includes/header.php'; ?>
-
-<div class="page-heading">
-    Explore Districts
-</div>
-
-<!-- District Cards -->
-<div class="district_container">
+<div class="card_container">
     <?php
-    if ($result->num_rows > 0) {
-        while ($row = $result->fetch_assoc()) {
-            $imgPath = htmlspecialchars($row['image_path']);
-            $districtName = htmlspecialchars($row['name']);
-            echo '<div class="district_card">';
-            echo '<a href="district.php?district=' . urlencode($districtName) . '">';
-            echo '<img src="' . $imgPath . '" alt="' . $districtName . '" class="district_img">';
-            echo '<span class="district_name">' . $districtName . '</span>';
-            echo '</a>';
-            echo '</div>';
-        }
-    } else {
-        echo "<p class='no-districts'>No districts found.</p>";
+    if ($districtResult && $districtResult->num_rows > 0) {
+        while ($district = $districtResult->fetch_assoc()):
+            $districtId = $district['district_id'];
+            $districtName = htmlspecialchars($district['name']);
+            $images = isset($districtImages[$districtId]) ? $districtImages[$districtId] : [['image_path' => 'assets/images/default-district.png', 'caption' => $districtName]];
+            ?>
+            <a class="place_card" href="district.php?district=<?php echo urlencode($districtName); ?>">
+                <div class="slideshow" data-images='<?php echo json_encode($images, JSON_HEX_APOS | JSON_HEX_QUOT); ?>'>
+                    <img src="<?php echo htmlspecialchars($images[0]['image_path']); ?>"
+                        alt="<?php echo htmlspecialchars($images[0]['caption']); ?>">
+                </div>
+                <h3 class="district_name"><?php echo $districtName; ?></h3>
+            </a>
+            <?php
+        endwhile;
     }
     ?>
 </div>
-
 <?php include 'includes/footer.php'; ?>
-
 <?php $conn->close(); ?>
+<script src="assets/js/all_districts.js"></script>

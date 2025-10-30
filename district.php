@@ -1,5 +1,6 @@
 <?php
 include 'includes/db_connect.php';
+include 'includes/header.php'; 
 
 // Get district name from URL
 $districtName = isset($_GET['district']) ? trim($_GET['district']) : "";
@@ -55,7 +56,7 @@ $stmt2->execute();
 $placesResult = $stmt2->get_result();
 ?>
 
-<?php include 'includes/header.php'; ?>
+
 
 <!-- ===== District Hero Section ===== -->
 <div class="district-hero">

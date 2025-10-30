@@ -7,6 +7,8 @@
     <title>Travel Spot</title>
     <link rel="stylesheet" href="assets/css/header.css">
     <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="icon" href="img/icon/icon.png" type="image/x-icon">
+
 
 
     <?php
@@ -21,7 +23,7 @@
             echo '<link rel="stylesheet" href="assets/css/district.css">';
             break;
         case 'all_districts.php':
-            echo '<link rel="stylesheet" href="assets/css/distric_temp.css">';
+            echo '<link rel="stylesheet" href="assets/css/main.css">';
             break;
     }
     ?>
@@ -40,8 +42,8 @@
                 <li><a href="index.php">Home</a></li>
 
                 <li><a href="all_districts.php">Districts</a></li>
-                <li><a href="#">About Us</a></li>
-                <li><a href="#">Contact Us</a></li>
+                <li><a href="about_us.php">About Us</a></li>
+              
             </ul>
         </div>
         <div class="nav-right">
